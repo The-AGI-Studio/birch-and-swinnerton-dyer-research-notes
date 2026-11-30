@@ -71,6 +71,7 @@ Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389
 
 | Note | What it shows | What it leaves open |
 | --- | --- | --- |
+| [What is known for elliptic curves of rank two](what-is-known-in-rank-two.md) | Places the two examples, prime-specific Selmer results and the conjectural complex leading term side by side. | No exact equality follows from the reported real interval or from a single primary vanishing. |
 | [The mathematical dependencies still open](../cycle-30.md) | Maps each calculation to its next missing implication. | More cells cannot establish global finiteness of Tate–Shafarevich or the general conjecture. |
 | [The conjecture, established results and recent literature](../README.md) | States the rank and leading-term assertions and introduces the literature. | It is a guide to the problem and its literature. |
 | [Sources and their scope](../sources.md) | Gives the published inputs and the scope of preliminary claims. | A source entry records its support and status. |

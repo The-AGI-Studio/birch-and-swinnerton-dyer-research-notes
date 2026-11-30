@@ -132,3 +132,6 @@
 
 - [Rounding both allowances for 433.a1 in Lean](notes/rounding-certificate-for-433a1.md) Checked both rounded allowances and enclosed the quadratic coefficient in [0.9376406514186, 0.9563497737749].
   Either zero budget was rejected. The analytic identity and finite mesh inputs come from the companion note.
+
+- [What is known for elliptic curves of rank two](notes/what-is-known-in-rank-two.md) Compares the two documented examples, low-rank theorems, prime-specific results and the conjectural exact identity.
+  Exact witnesses of 11-adic valuations −1 and +1 fit the earlier real quotient interval, which contains just one integer.
