@@ -90,3 +90,6 @@
 
 - [Cycle 29](cycle-29.md) Recomputed cells 256–319 in Lean from a reproducibly generated input table.
   The check rejected a one-unit error in a checkpoint. Three recomputed blocks cover 192 of the 3,008 cells.
+
+- [Cycle 30](cycle-30.md) Maps the exact scope and first unresolved step of each of the 29 preceding results.
+  It ranks the three remaining obstacles and explains which require new mathematics.
