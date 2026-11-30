@@ -14,8 +14,9 @@ def main():
     parser.add_argument("--cell", action="store_true", help="also check the Cycle 22 cell contribution")
     parser.add_argument("--derivative", action="store_true", help="also check the Cycle 26 derivative arithmetic")
     parser.add_argument("--block", action="store_true", help="also check the Cycle 27 first 64 cells")
+    parser.add_argument("--hard-block", action="store_true", help="also check the Cycle 28 next 64 cells")
     args = parser.parse_args()
-    check_first_block = args.block
+    check_first_block = args.block or args.hard_block
     root = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="bsd-horner-lean-") as scratch:
         output = Path(scratch)
@@ -27,12 +28,14 @@ def main():
             modules.append("CheckExponentialInput")
         if args.cell or check_first_block:
             modules.append("CheckLogarithmCell")
-        if args.derivative:
+        if args.derivative or args.hard_block:
             modules.append("CheckMeshCoverage")
         if args.derivative:
             modules.append("CheckDerivativeTransfer")
         if check_first_block:
             modules.append("CheckFirstMeshBlock")
+        if args.hard_block:
+            modules.append("CheckHardMeshBlock")
         for module in modules:
             result = run([args.lean, "-o", str(output / (module + ".olean")), module + ".lean"],
                          cwd=root, env=env)

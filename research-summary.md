@@ -84,3 +84,6 @@
 
 - [Cycle 27](cycle-27.md) Recomputed the first 64-cell subtotal in Lean from its interval inputs.
   Each intermediate rounding was checked. Flooring one logarithm upper bound failed even though the second cell's final rounded numbers could hide it.
+
+- [Cycle 28](cycle-28.md) Recomputed a second 64-cell subtotal in Lean, choosing the widest interval among the remaining blocks.
+  Lean checked the handoff from the first block and rejected omitting the log-two term. The two replays cover 128 of the 3,008 cells.
