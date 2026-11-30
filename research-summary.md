@@ -1,0 +1,71 @@
+# Research summary
+
+**Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
+
+[Problem and literature map](README.md) · [Source audit](sources.md)
+
+- [Cycle 1](cycle-01.md) Mapped the literature and checked that two rational points on 389.a1 are independent using reduction at 11.
+  The reduction at 5 did not certify independence, and the curve is outside the cited low-corank claim.
+
+- [Cycle 2](cycle-02.md) Checked the published hypotheses behind bounds for the 11-Selmer group of 389.a1.
+  The calculation gives dimension two and leaves the comparison with the complex derivative open.
+
+- [Cycle 3](cycle-03.md) Enclosed the complex second derivative near 1.518633 and checked a rank-zero control.
+  Halving the calculation failed the control.
+
+- [Cycle 4](cycle-04.md) Reproduced the second cyclotomic coefficient as 1252 modulo 1331.
+  The comparison with the regulator uses the stated generator and Euler factors.
+
+- [Cycle 5](cycle-05.md) Recomputed the 11-adic regulator directly from the two rational points.
+  The three base-11 digits agree in the stated normalization.
+
+- [Cycle 6](cycle-06.md) Checked the arithmetic of the points and the reduction modulo 11 in Lean.
+  Replacing the second point with a duplicate failed.
+
+- [Cycle 7](cycle-07.md) Enclosed the classical leading-term quotient in an interval containing 1.
+  The interval excludes every other integer and leaves exact equality open.
+
+- [Cycle 8](cycle-08.md) Checked the polynomial identity behind the regulator's cancellation bound in Lean.
+  Changing the constant from 389 to 388 failed.
+
+- [Cycle 9](cycle-09.md) Audited the case for a central zero of order two on 389.a1.
+  Published inputs exclude orders zero and one, and the second derivative enclosure excludes higher orders.
+
+- [Cycle 10](cycle-10.md) Checked the first-nonzero-coefficient deduction in Lean.
+  The elliptic-curve and analytic inputs remain separate.
+
+- [Cycle 11](cycle-11.md) Used rational arithmetic and explicit tails to enclose the second derivative between 1.504711705263 and 1.532493386416.
+  The rank-zero control matched its reference and a planted lower bound of 2 failed.
+
+- [Cycle 12](cycle-12.md) Checked the two numerical error-budget comparisons in Lean.
+  A planted smaller budget failed.
+
+- [Cycle 13](cycle-13.md) Replayed the arithmetic of one integration cell in Lean and Python.
+  Flooring its final upper endpoint excluded a corner product.
+
+- [Cycle 14](cycle-14.md) Checked the outward-rounding rule over signed integers in Lean.
+  The false inward-rounding variant failed on the selected corner.
+
+- [Cycle 15](cycle-15.md) Replayed all 48 signed polynomial steps for one cell.
+  The widening budget is at most 3.618 × 10⁻¹² per endpoint, and omitting cross corners failed.
+
+- [Cycle 16](cycle-16.md) Checked the four-corner rule and one outward-rounded polynomial step in Lean.
+  The result uses grid inputs.
+
+- [Cycle 17](cycle-17.md) Extended the enclosure to rational inputs across all 48 coefficients of the cell.
+  A one-unit change to the expected endpoint failed.
+
+- [Cycle 18](cycle-18.md) Checked two exact evaluations at the off-grid midpoint and enclosed the value between adjacent grid marks.
+  Shifting the bracket up by one unit failed.
+
+- [Cycle 19](cycle-19.md) Recomputed the cell's exponential input band with exact fractions and explicit Taylor remainder bounds.
+  A reciprocal control agreed and flooring the upper endpoint failed.
+
+- [Cycle 20](cycle-20.md) Checked the finite exponential-input arithmetic in Lean with six empty axiom lists.
+  The Taylor remainder and real exponential interpretation are justified separately.
+
+- [Cycle 21](cycle-21.md) Matched the two logarithm endpoints with independent series and recovered one cell's signed contribution.
+  Rounding the upper logarithm endpoint down failed the direct check.
+
+- [Cycle 22](cycle-22.md) Checked the combined cell calculation in Lean with the computed exponential and polynomial bands.
+  The direct logarithm check catches a defect that the final printed interval hides.
