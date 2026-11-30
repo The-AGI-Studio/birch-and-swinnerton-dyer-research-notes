@@ -153,31 +153,35 @@ def symbol_evaluator(omit_reflection, *, conductor=CONDUCTOR, period=None,
     return symbol
 
 
-def ordinary_root(modulus):
-    """Hensel-lift the unit root of X^2 + 4X + 11."""
-    root, precision = -4 % P, P
+def ordinary_root(modulus, *, prime=P, trace=-4):
+    """Hensel-lift the ordinary unit root of X^2 - trace*X + prime."""
+    if trace % prime == 0:
+        raise ValueError("Ordinary root requested at a nonordinary prime")
+    root, precision = trace % prime, prime
     while precision < modulus:
-        digit = -((root*root + 4*root + P) // precision) * pow(2*root + 4, -1, P)
-        root += (digit % P) * precision
-        precision *= P
+        digit = -((root*root - trace*root + prime) // precision) * pow(2*root - trace, -1, prime)
+        root += (digit % prime) * precision
+        precision *= prime
     return root
 
 
-def truncation(symbol, level, symbol_scale=4):
-    """Return the coefficients of 1,T,T^2 in P_level, modulo 11^(level-1)."""
-    modulus, conductor = P ** (level - 1), P ** level
-    inverse = pow(ordinary_root(modulus), -1, modulus)
+def truncation(symbol, level, symbol_scale=4, *, prime=P, trace=-4, degree=2):
+    """Return coefficients through degree d<p, modulo p^(level-1)."""
+    if not 0 <= degree < prime:
+        raise ValueError("Requested degree exceeds the stated precision bound")
+    modulus, conductor = prime ** (level - 1), prime ** level
+    inverse = pow(ordinary_root(modulus, prime=prime, trace=trace), -1, modulus)
     multiplier = pow(inverse, level, modulus) * pow(symbol_scale, -1, modulus)
-    exponents = {pow(GAMMA, j, conductor): j for j in range(modulus)}
-    coefficients = [0, 0, 0]
+    exponents = {pow(prime + 1, j, conductor): j for j in range(modulus)}
+    coefficients = [0] * (degree + 1)
     for a in range(1, conductor):
-        if a % P == 0:
+        if a % prime == 0:
             continue
         # Remove the Teichmuller factor by taking the (p-1)st power.
-        j = exponents[pow(a, P - 1, conductor)] * pow(P - 1, -1, modulus) % modulus
-        mass = multiplier * (symbol(a, conductor) - inverse * symbol(a, conductor // P))
-        for degree in range(3):
-            coefficients[degree] += mass * comb(j, degree)
+        j = exponents[pow(a, prime - 1, conductor)] * pow(prime - 1, -1, modulus) % modulus
+        mass = multiplier * (symbol(a, conductor) - inverse * symbol(a, conductor // prime))
+        for d in range(degree + 1):
+            coefficients[d] += mass * comb(j, d)
     return tuple(value % modulus for value in coefficients)
 
 

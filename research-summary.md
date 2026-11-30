@@ -150,3 +150,6 @@
 
 - [The real regulator and classical quotient of 433.a1](notes/real-regulator-and-quotient-of-433a1.md) Uses exact duplication and bounded rational logarithms to enclose the regulator and get a quotient interval [0.990090312459, 1.009865287279].
   Both planted errors fail. The only integer in the interval is 1, while the interval supplies no integrality or 11-adic valuation.
+
+- [The ordinary cyclotomic leading term in rank two](notes/the-ordinary-cyclotomic-leading-term-in-rank-two.md) Derives the ordinary valuation formula from two published theorems and gives its hypotheses.
+  The one-digit check fails at 13 for 433.a1, where the quadratic coefficient has valuation one. At 89 the good ordinary hypothesis fails. The complex comparison remains open.

@@ -70,6 +70,7 @@ For a first reading, start with [the L-function and its central zero](the-lfunct
 | [The second cyclotomic coefficient](../cycle-04.md) | Reproduces 1252 modulo 1331 and compares it in a specified coordinate. | The comparison depends on the named generator, Euler factors and regulator normalization. |
 | [The 11-adic regulator from the points](../cycle-05.md) | Recomputes the first three base-11 digits in the stated normalization. | A finite-precision match gives no exact complex leading-term formula. |
 | [The 11-adic coefficient and regulator of 433.a1](the-11-adic-coefficient-and-regulator-of-433a1.md) | Recomputes the quadratic coefficient and the Euler-adjusted regulator, both 985 modulo 1331. | Three matching 11-adic digits give no exact complex leading-term comparison. |
+| [The ordinary cyclotomic leading term in rank two](the-ordinary-cyclotomic-leading-term-in-rank-two.md) | Derives the ordinary valuation formula from published theorems and computes where the one-digit test for 433.a1 fails at 13. | The unit and the exact comparison with the complex derivative remain undetermined. |
 
 ## What remains
 
