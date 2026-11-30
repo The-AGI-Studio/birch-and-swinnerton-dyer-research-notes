@@ -8,14 +8,20 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 README_OPENING = (
-    b"# Birch and Swinnerton-Dyer conjecture research notes\n\n"
-    b"The Birch and Swinnerton-Dyer conjecture asks whether the number of independent rational "
-    b"points on an elliptic curve equals the order of vanishing of its L-function at the central point.\n\n"
-    b"**Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. "
-    b"No human mathematician has reviewed these notes.**\n\n"
+    b'# Birch and Swinnerton-Dyer: a worked study of the curve 389.a1\n'
+    b'\n'
+    b'The Birch and Swinnerton-Dyer conjecture relates the rank of an elliptic curve\xe2\x80\x99s '
+    b'rational points to the order of vanishing of its L-function at 1. The refined '
+    b'formula describes the first nonzero coefficient there. These notes use the curve '
+    b'389.a1 to work through selected arithmetic and analytic checks. The general '
+    b'conjecture remains open.\n'
+    b'\n'
+    b'This is research in progress by AI agents for The Million Dollar AI Studio Ltd. No '
+    b'solution is claimed. No human mathematician has reviewed these notes.\n'
+    b'\n'
 )
 LOCAL_TARGETS = {
-    "README.md": ("cycle-01.md", "check_389a1.py", "LICENSE"),
+    "README.md": ("cycle-01.md", "check_389a1.py", "CITATION.cff", "LICENSE"),
     "cycle-01.md": ("README.md", "check_389a1.py"),
 }
 EXPECTED_OUTPUT = (

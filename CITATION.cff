@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Cite the note title and exact GitHub revision for the mathematical statement or computation you use."
+title: "Birch and Swinnerton-Dyer: a worked study of the curve 389.a1"
+authors:
+  - name: "The Million Dollar AI Studio Ltd."
+repository-code: https://github.com/The-AGI-Studio/birch-and-swinnerton-dyer-research-notes
+license: MIT
