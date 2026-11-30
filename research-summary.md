@@ -96,3 +96,6 @@
 
 - [Cycle 31](cycle-31.md) Isolated the logarithm remainder bound and checked four rational cases.
   The Lean 4.8.0 probe found integer and fraction support. Its active import path lacked the real logarithm and integration library.
+
+- [Cycle 32](cycle-32.md) Checked the rational denominator inequality in Lean for all integer pairs satisfying the stated assumptions.
+  A too-small allowance failed at the sample nodes. The real logarithm integral and its relation to the derivative remain cited.
