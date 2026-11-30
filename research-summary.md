@@ -87,3 +87,6 @@
 
 - [Cycle 28](cycle-28.md) Recomputed a second 64-cell subtotal in Lean, choosing the widest interval among the remaining blocks.
   Lean checked the handoff from the first block and rejected omitting the log-two term. The two replays cover 128 of the 3,008 cells.
+
+- [Cycle 29](cycle-29.md) Recomputed cells 256–319 in Lean from a reproducibly generated input table.
+  The check rejected a one-unit error in a checkpoint. Three recomputed blocks cover 192 of the 3,008 cells.
