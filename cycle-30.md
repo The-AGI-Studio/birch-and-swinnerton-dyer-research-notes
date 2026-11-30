@@ -6,15 +6,7 @@ We checked what each of the first 29 research cycles supports and where its evid
 
 [Research summary](research-summary.md) · [Sources and status](sources.md) · [Map coverage check](check_research_map.py)
 
-The official problem asks whether, for every rational elliptic curve, the number of independent rational points equals the order of vanishing of its L-function at the centre, # Cycle 30 · What remains between the computations and BSD
-
-We checked what each of the first 29 research cycles supports and where its evidence stops. The map traces the computations back to their reports and identifies three obstacles that still prevent a solution. It shows where checking more arithmetic can help and where a new mathematical argument is needed.
-
-**Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
-
-[Research summary](research-summary.md) · [Sources and status](sources.md) · [Map coverage check](check_research_map.py)
-
-\operatorname{ord}_{s=1} L(E,s)=\operatorname{rank} E(\mathbb{Q})`$. Its refined form also predicts the exact first nonzero Taylor coefficient. The computations below mostly concern the single curve 389.a1. [Clay problem page](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/) · [Wiles’s official description](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2)
+The official problem asks whether, for every rational elliptic curve, the number of independent rational points equals the order of vanishing of its L-function at the centre, $`\mathrm{ord}_{s=1} L(E,s)=\mathrm{rank} E(\mathbb{Q})`$. Its refined form also predicts the exact first nonzero Taylor coefficient. The computations below mostly concern the single curve 389.a1. [Clay problem page](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/) · [Wiles’s official description](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf#page=2)
 
 ## Results and the first gap after each
 
