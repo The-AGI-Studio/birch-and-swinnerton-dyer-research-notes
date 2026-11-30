@@ -1,5 +1,8 @@
 """Check the published Cycle 1 notes and replay their finite calculation."""
 
+from html import unescape
+from html.parser import HTMLParser
+from os.path import abspath
 from pathlib import Path
 import re
 import subprocess
@@ -13,7 +16,10 @@ DISCLOSURES = (
     "No solution is claimed.",
     "No human mathematician has reviewed these notes.",
 )
-LINK = re.compile(r"\]\(\s*(<[^>\n]+>|[^\s)]+)|^\s*\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)", re.M)
+DESTINATION = r"<[^<>\n]*>|(?:\\[^\n]|[^\s()\\]|\((?:\\[^\n]|[^\s()\\])*\))+"
+LINK = re.compile(rf"\]\(\s*({DESTINATION})|^ {{0,3}}\[[^\]\n]+\]:[ \t]*({DESTINATION})", re.M)
+FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
+CODE_SPAN = re.compile(r"(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)", re.S)
 EXPECTED_OUTPUT = (
     "Two-division discriminant: 6224 = 16 * 389",
     "p=5: order=9, doubles=9, P,Q,P+Q in 2E: (True, True, True)",
@@ -36,6 +42,64 @@ def require(condition, message):
         raise SystemExit(message)
 
 
+def check_disclosures(readme):
+    # Check the opening as ordinary Markdown blocks. Comments, HTML containers,
+    # quotes, code and attributes cannot stand in for the visible paragraph.
+    blocks = re.split(r"\n[ \t]*\n", readme.lstrip("\n"), maxsplit=3)
+    statement = " ".join(DISCLOSURES)
+    require(len(blocks) >= 3
+            and re.fullmatch(r"#[ \t]+[^<>\n\x60$]+", blocks[0])
+            and re.fullmatch(r"[^\s#<>\x60$~\[\]=*-][^<\x60$\n]*"
+                             r"(?:\n[^\s#<>\x60$~\[\]=*-][^<\x60$\n]*)*", blocks[1])
+            and blocks[2].strip(" \t\n") in (statement, f"**{statement}**")
+            and not blocks[2][:1].isspace(),
+            "README disclosure missing from the visible opening paragraph")
+
+
+def link_source(document):
+    rows = []
+    fence = None
+    indented = False
+    blank = True
+    for line in document.splitlines(keepends=True):
+        marker = FENCE.match(line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = None
+        elif marker:
+            fence = marker[1]
+            indented = False
+        else:
+            indented = ((blank or indented) and line.startswith(("    ", "\t")))
+            if not indented:
+                rows.append(line)
+        blank = not line.strip()
+    source = re.sub(r"<!--.*?(?:-->|\Z)", "\n", "".join(rows), flags=re.S)
+    return CODE_SPAN.sub("", source)
+
+
+class HtmlTargets(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        for key, value in attributes:
+            if value and key in {"href", "src", "poster", "cite", "action"}:
+                self.links.append(value)
+            if value and key == "srcset":
+                while value := value.lstrip(" ,\t\r\n\f"):
+                    parts = value.split(maxsplit=1)
+                    self.links.append(parts[0].rstrip(","))
+                    remainder = parts[1] if len(parts) == 2 else ""
+                    value = remainder if parts[0].endswith(",") else remainder.partition(",")[2]
+            if value and (key == "id" or (tag == "a" and key == "name")):
+                self.ids.add(value)
+
+
 def anchors(document):
     used = set()
     for heading in re.findall(r"^#{1,6}[ \t]+(.+?)\s*#*\s*$", document, re.M):
@@ -46,30 +110,40 @@ def anchors(document):
             anchor = f"{slug}-{suffix}"
             suffix += 1
         used.add(anchor)
-    return used
+    return used | HtmlTargets(document).ids
+
+
+def check_link(document, raw):
+    link = urlsplit(raw.strip())
+    if link.scheme or link.netloc:
+        return
+    target = Path(abspath(document.parent / unquote(link.path))) if link.path else document
+    message = f"Unresolved relative link in {document.relative_to(ROOT)}: {raw}"
+    require(target.is_relative_to(ROOT) and target.resolve().is_relative_to(ROOT)
+            and target.exists(), message)
+    folder = ROOT
+    for part in target.relative_to(ROOT).parts:
+        require(any(entry.name == part for entry in folder.iterdir()), message)
+        folder /= part
+    if link.fragment and target.suffix.lower() == ".md":
+        target_source = link_source(target.read_text(encoding="utf-8"))
+        require(unquote(link.fragment) in anchors(target_source), message)
 
 
 def check_relative_links():
     for document in sorted(ROOT.rglob("*.md")):
         if ".git" in document.relative_to(ROOT).parts:
             continue
-        for inline, reference in LINK.findall(document.read_text(encoding="utf-8")):
+        source = link_source(document.read_text(encoding="utf-8"))
+        for inline, reference in LINK.findall(source):
             raw = (inline or reference).removeprefix("<").removesuffix(">")
-            link = urlsplit(raw)
-            if link.scheme or link.netloc:
-                continue
-            target = ((document.parent / unquote(link.path)) if link.path else document).resolve()
-            message = f"Unresolved relative link in {document.relative_to(ROOT)}: {raw}"
-            require(target.is_relative_to(ROOT) and target.exists(), message)
-            if link.fragment and target.suffix.lower() == ".md":
-                require(unquote(link.fragment) in anchors(target.read_text(encoding="utf-8")),
-                        message)
+            check_link(document, unescape(re.sub(r"\\([()])", r"\1", raw)))
+        for raw in HtmlTargets(source).links:
+            check_link(document, raw)
 
 
 def main():
-    first_screen = (ROOT / "README.md").read_text(encoding="utf-8").split("## ", 1)[0]
-    for sentence in DISCLOSURES:
-        require(sentence in first_screen, f"README disclosure missing: {sentence}")
+    check_disclosures((ROOT / "README.md").read_text(encoding="utf-8"))
     check_relative_links()
 
     replay = "check_389a1.py"
