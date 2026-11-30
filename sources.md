@@ -46,6 +46,6 @@ The integral Iwasawa statement and its analytic-rank limitation use the journal 
 | Claim or input checked | Author, date and evidence | Link checked |
 | --- | --- | --- |
 | Numerical evaluation of motivic L-functions and their derivatives using a Mellin transform and a functional equation. | Tim Dokchitser, 30 July 2002 author manuscript of the 2004 *Experimental Mathematics* paper. | [Author manuscript](https://arxiv.org/abs/math/0207280) |
-| Absolute local Simpson error from a fourth-derivative bound. | NIST Digital Library of Mathematical Functions, §3.5(i), equation 3.5.6. Reference formula read 30 November 2026. | [Quadrature reference](https://dlmf.nist.gov/3.5) |
+| Absolute local Simpson error from a fourth-derivative bound. | NIST Digital Library of Mathematical Functions, §3.5(ii), equation 3.5.6. Reference formula read 30 November 2026. | [Quadrature reference](https://dlmf.nist.gov/3.5.E6) |
 | Numerical interval semantics for elementary arithmetic. | mpmath 1.3.0 project documentation, read 30 November 2026. Implementation documentation. It describes interval support as experimental. | [Interval context](https://www.mpmath.org/doc/current/contexts.html) |
 | Equation, conductor, split multiplicative reduction, rank zero and numerical central value for control 11a1 (LMFDB 11.a2). | L-functions and Modular Forms Database, checked 30 November 2026. Curated database and reference computation. | [11a1](https://www.lmfdb.org/EllipticCurve/Q/11a1/) |
