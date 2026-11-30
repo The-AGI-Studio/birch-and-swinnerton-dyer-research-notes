@@ -99,3 +99,6 @@
 
 - [Cycle 32](cycle-32.md) Checked the rational denominator inequality in Lean for all integer pairs satisfying the stated assumptions.
   A too-small allowance failed at the sample nodes. The real logarithm integral and its relation to the derivative remain cited.
+
+- [Cycle 33](cycle-33.md) Checked the general finite geometric bound in the logarithm-tail model and rejected a cap of 727 for a value of 728.
+  The Cauchy limit of the real series and its identification with the logarithm remain cited analysis.
