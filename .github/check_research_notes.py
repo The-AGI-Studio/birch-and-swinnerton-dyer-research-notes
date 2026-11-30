@@ -1,0 +1,73 @@
+# This test checks exact README opening bytes, existence and mentions of the listed local
+# targets, and Cycle 1 replay and report values. It does not parse Markdown or check
+# rendered links, rendered visibility, or whether new links have been added.
+from pathlib import Path
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+README_OPENING = (
+    b"# Birch and Swinnerton-Dyer conjecture research notes\n\n"
+    b"The Birch and Swinnerton-Dyer conjecture asks whether the number of independent rational "
+    b"points on an elliptic curve equals the order of vanishing of its L-function at the central point.\n\n"
+    b"**Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. "
+    b"No human mathematician has reviewed these notes.**\n\n"
+)
+LOCAL_TARGETS = {
+    "README.md": ("cycle-01.md", "check_389a1.py", "LICENSE"),
+    "cycle-01.md": ("README.md", "check_389a1.py"),
+}
+EXPECTED_OUTPUT = (
+    "Two-division discriminant: 6224 = 16 * 389",
+    "p=5: order=9, doubles=9, P,Q,P+Q in 2E: (True, True, True)",
+    "p=11: order=16, doubles=4, P,Q,P+Q in 2E: (False, False, False)",
+    "p=11: 2E = O and [(3, 5), (6, 4), (6, 6)]",
+    "Control: pair (P,P) fails because P+P lies in 2E.",
+    "Two-division cubic values modulo 5 at x=0,1,2,3,4: [1, 1, 3, 1, 4]",
+)
+REPORTED_RESULTS = (
+    "| 5 | 9 | 9 | Yes, yes, yes |",
+    "| 11 | 16 | 4 | No, no, no |",
+    "(3,5),(6,4),(6,6)",
+    r"\mathrm{disc}=16\cdot389",
+    r"4x^3+4x^2-8x+1",
+)
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def check_local_targets():
+    for page, names in LOCAL_TARGETS.items():
+        document = ROOT / page
+        text = document.read_text(encoding="utf-8")
+        for name in names:
+            require((document.parent / name).is_file(), f"Listed target absent in {page}: {name}")
+            require(name in text, f"Listed target unmentioned in {page}: {name}")
+
+
+def main():
+    require((ROOT / "README.md").read_bytes().startswith(README_OPENING),
+            "README opening bytes differ from the expected text")
+
+    replay = "check_389a1.py"
+    scripts = {path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*.py")
+               if ".git" not in path.relative_to(ROOT).parts and path != Path(__file__).resolve()}
+    require(scripts == {replay}, f"Missing or unregistered research replay: {sorted(scripts)}")
+    result = subprocess.run([sys.executable, "-B", replay], cwd=ROOT,
+                            capture_output=True, text=True, timeout=20)
+    require(result.returncode == 0, f"Replay failed: {replay}: {result.stderr.strip()}")
+    require(tuple(result.stdout.splitlines()) == EXPECTED_OUTPUT,
+            f"Replay output differs: {result.stdout.strip()}")
+    report = (ROOT / "cycle-01.md").read_text(encoding="utf-8")
+    for item in REPORTED_RESULTS:
+        require(item in report, f"Report differs from checked results: {item}")
+    check_local_targets()
+    print("README opening bytes, listed local targets and Cycle 1 replay passed.")
+
+
+if __name__ == "__main__":
+    main()
