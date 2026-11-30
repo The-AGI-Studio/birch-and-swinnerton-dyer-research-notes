@@ -41,7 +41,7 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Three ranked research directions and the first exact computation](cycle-01.md) records the finite-field obstruction that rules out applying the October low-corank claim to 389.a1, together with the independent-point calculation and its failed controls. The [replay script](check_389a1.py) requires only Python 3.8 or newer.
 
-[Cycle 4](cycle-04.md) computes the second cyclotomic coefficient at 11 and compares it with the published regulator.
+[Cycle 4](cycle-04.md) computes the second cyclotomic coefficient at 11 and compares it with the published regulator. [Cycle 5](cycle-05.md) recomputes that regulator from the curve and its rational points.
 
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
