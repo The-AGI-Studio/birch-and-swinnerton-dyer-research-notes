@@ -102,3 +102,6 @@
 
 - [Cycle 33](cycle-33.md) Checked the general finite geometric bound in the logarithm-tail model and rejected a cap of 727 for a value of 728.
   The Cauchy limit of the real series and its identification with the logarithm remain cited analysis.
+
+- [Cycle 34](cycle-34.md) Traced the cited and checked steps from the derivative enclosure to a double zero for 389.a1.
+  A planted nonzero constant kept the positive second derivative and still changed the order to zero.
