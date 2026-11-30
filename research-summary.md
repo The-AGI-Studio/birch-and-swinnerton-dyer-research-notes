@@ -117,3 +117,6 @@
 
 - [Cycle 38](cycle-38.md) Lean checked the discrete sign inputs and a general deduction in an integer coefficient model.
   The false control sign was rejected. The analytic link to the L-function remains cited.
+
+- [The double zero of the L-function of 389.a1](double-zero-of-389a1.md) Gives two routes to the lower zeros and a rational enclosure of the second derivative for a previously documented result.
+  Includes hand calculations, exact references, and an appendix for replaying the computations.
