@@ -114,3 +114,6 @@
 
 - [Cycle 37](cycle-37.md) Computed sign +1 on 389.a1 and −1 on 37.a1 from their tangent data.
   The exact central zero and the cited symmetry give the first-derivative zero without the low-rank theorem.
+
+- [Cycle 38](cycle-38.md) Lean checked the discrete sign inputs and a general deduction in an integer coefficient model.
+  The false control sign was rejected. The analytic link to the L-function remains cited.
