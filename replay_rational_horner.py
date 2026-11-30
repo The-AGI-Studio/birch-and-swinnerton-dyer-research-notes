@@ -13,7 +13,9 @@ def main():
     parser.add_argument("--witness", action="store_true", help="also check the Cycle 18 midpoint")
     parser.add_argument("--cell", action="store_true", help="also check the Cycle 22 cell contribution")
     parser.add_argument("--derivative", action="store_true", help="also check the Cycle 26 derivative arithmetic")
+    parser.add_argument("--block", action="store_true", help="also check the Cycle 27 first 64 cells")
     args = parser.parse_args()
+    check_first_block = args.block
     root = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="bsd-horner-lean-") as scratch:
         output = Path(scratch)
@@ -21,12 +23,16 @@ def main():
         modules = ["CheckSignedHorner", "ReplayIntegrationCell", "CheckRationalHorner"]
         if args.witness:
             modules.append("CheckHornerCellWitness")
-        if args.cell or args.derivative:
+        if args.cell or args.derivative or check_first_block:
             modules.append("CheckExponentialInput")
-        if args.cell:
+        if args.cell or check_first_block:
             modules.append("CheckLogarithmCell")
         if args.derivative:
-            modules.extend(("CheckMeshCoverage", "CheckDerivativeTransfer"))
+            modules.append("CheckMeshCoverage")
+        if args.derivative:
+            modules.append("CheckDerivativeTransfer")
+        if check_first_block:
+            modules.append("CheckFirstMeshBlock")
         for module in modules:
             result = run([args.lean, "-o", str(output / (module + ".olean")), module + ".lean"],
                          cwd=root, env=env)

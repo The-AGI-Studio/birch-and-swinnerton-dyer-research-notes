@@ -81,3 +81,6 @@
 
 - [Cycle 26](cycle-26.md) Checked both tail allowances and the derivative interval in Lean with five empty axiom lists.
   Lean rejected a zero allowance for either tail. The analytic inputs and rank argument remain separate.
+
+- [Cycle 27](cycle-27.md) Recomputed the first 64-cell subtotal in Lean from its interval inputs.
+  Each intermediate rounding was checked. Flooring one logarithm upper bound failed even though the second cell's final rounded numbers could hide it.
