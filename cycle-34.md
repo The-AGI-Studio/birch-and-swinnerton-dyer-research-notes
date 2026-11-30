@@ -1,10 +1,12 @@
 # Cycle 34 · What the derivative enclosure says about one central zero
 
-We traced what connects a positive second derivative to a double zero for the curve 389.a1. The calculation supplies a positive interval, and the published rank-zero and rank-one theorems together with two independent points give the two exact zeros needed before it. This explains the order of vanishing for this curve using cited mathematics and a checked enclosure model, while the exact leading-term formula and the general conjecture remain open here.
+We traced what connects a positive second derivative to a double zero for the curve 389.a1. The calculation supplies a positive interval, and the published rank-zero and rank-one theorems together with two independent points give the two exact zeros needed before it. This argument uses cited theorems and a checked enclosure model for one curve, whose order of vanishing was already reported by Cremona, and awaits independent review.
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
 [Research summary](research-summary.md) · [Curve-specific audit](cycle-09.md) · [Lean coefficient model](cycle-10.md) · [Derivative certificate replay](cycle-25.md) · [Taylor-coefficient control](check_vanishing_dependencies.py)
+
+Cremona records 389A as an analytic-rank-two example. The argument below reconstructs the order of vanishing for this one curve. The exact leading-term formula and general conjecture remain outside it. [Cremona, Algorithms for Modular Elliptic Curves, Chapter IV, PDF pages 3–4](https://johncremona.github.io/book/fulltext/chapter4.pdf#page=4)
 
 ## The shortest chain using the existing certificate
 

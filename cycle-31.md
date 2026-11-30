@@ -12,7 +12,7 @@ The grid calculation reduces the positive logarithm argument to a number between
 
 ```math
 \begin{aligned}
-S(z)&=2\sum_{j=0}^{9}\frac{z^{2j+1}}{2j+1},\
+S(z)&=2\sum_{j=0}^{9}\frac{z^{2j+1}}{2j+1},\\
 R(z)&=\log\frac{1+z}{1-z}-S(z)
    =\int_{0}^{z}\frac{2t^{20}}{1-t^2}\,dt .
 \end{aligned}
