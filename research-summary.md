@@ -108,3 +108,6 @@
 
 - [Cycle 35](cycle-35.md) Computed an exact zero central modular symbol at level 389 using 325 relation rows.
   The same code found a nonzero central symbol at level 11 and rejected a planted change to the target certificate.
+
+- [Cycle 36](cycle-36.md) Lean reassembled all 325 modular-symbol rows and rejected a one-unit multiplier error.
+  It checked the nonzero level-11 functional on all 48 relations. The analytic pairing remains cited.
