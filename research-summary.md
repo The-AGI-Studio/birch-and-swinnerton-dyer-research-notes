@@ -93,3 +93,6 @@
 
 - [Cycle 30](cycle-30.md) Maps the exact scope and first unresolved step of each of the 29 preceding results.
   It ranks the three remaining obstacles and explains which require new mathematics.
+
+- [Cycle 31](cycle-31.md) Isolated the logarithm remainder bound and checked four rational cases.
+  The Lean 4.8.0 probe found integer and fraction support. Its active import path lacked the real logarithm and integration library.
