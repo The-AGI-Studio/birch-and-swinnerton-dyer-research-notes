@@ -72,3 +72,6 @@
 
 - [Cycle 23](cycle-23.md) Replayed all 3,008 integration cells in 47 blocks and recovered the finite integral.
   Ordered coverage rejected four faults, including a substitution that keeps the count and subtotal unchanged.
+
+- [Cycle 24](cycle-24.md) Checked exact coverage and the addition of the 47 supplied subtotals in Lean.
+  A full-size relabelling preserves the count and is rejected, while the individual subtotal calculations remain inputs.
