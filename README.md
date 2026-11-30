@@ -53,6 +53,8 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 15](cycle-15.md) checks all 48 steps of the signed polynomial calculation in one integration cell and bounds the extra widening from rounding. [Cycle 16](cycle-16.md) checks the four-corner enclosure and one signed Horner step in Lean.
 
+[Cycle 17](cycle-17.md) carries the signed polynomial enclosure through all 48 steps for rational inputs in one cell.
+
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
 The original notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.

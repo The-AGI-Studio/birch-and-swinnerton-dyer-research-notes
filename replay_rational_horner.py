@@ -1,0 +1,26 @@
+"""Replay the Lean certificates with Lean 4.8.0 and Python's standard library."""
+
+from argparse import ArgumentParser
+from os import environ
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--lean", default="lean", help="Lean 4.8.0 executable")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    with TemporaryDirectory(prefix="bsd-horner-lean-") as scratch:
+        output = Path(scratch)
+        env = dict(environ, LEAN_PATH=str(output))
+        for module in ("CheckSignedHorner", "ReplayIntegrationCell", "CheckRationalHorner"):
+            result = run([args.lean, "-o", str(output / (module + ".olean")), module + ".lean"],
+                         cwd=root, env=env)
+            if result.returncode:
+                raise SystemExit(result.returncode)
+
+
+if __name__ == "__main__":
+    main()
