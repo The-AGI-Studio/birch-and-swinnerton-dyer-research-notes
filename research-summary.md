@@ -111,3 +111,6 @@
 
 - [Cycle 36](cycle-36.md) Lean reassembled all 325 modular-symbol rows and rejected a one-unit multiplier error.
   It checked the nonzero level-11 functional on all 48 relations. The analytic pairing remains cited.
+
+- [Cycle 37](cycle-37.md) Computed sign +1 on 389.a1 and −1 on 37.a1 from their tangent data.
+  The exact central zero and the cited symmetry give the first-derivative zero without the low-rank theorem.
