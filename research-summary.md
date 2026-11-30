@@ -75,3 +75,6 @@
 
 - [Cycle 24](cycle-24.md) Checked exact coverage and the addition of the 47 supplied subtotals in Lean.
   A full-size relabelling preserves the count and is rejected, while the individual subtotal calculations remain inputs.
+
+- [Cycle 25](cycle-25.md) Replayed the full Cycle 11 derivative certificate and recovered its interval with both tails.
+  The replay rejects a certificate that drops either allowance for omitted terms.
