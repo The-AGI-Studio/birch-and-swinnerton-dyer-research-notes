@@ -135,3 +135,6 @@
 
 - [What is known for elliptic curves of rank two](notes/what-is-known-in-rank-two.md) Compares the two documented examples, low-rank theorems, prime-specific results and the conjectural exact identity.
   Exact witnesses of 11-adic valuations −1 and +1 fit the earlier real quotient interval, which contains just one integer.
+
+- [The Selmer group of 433.a1 at 11](notes/selmer-group-of-433a1-at-11.md) Applied the published bound to get dimension and corank two, with no 11-primary Tate–Shafarevich classes.
+  The same ordinary-reduction test rejects 89. The conclusion at 11 leaves the exact complex leading term open.

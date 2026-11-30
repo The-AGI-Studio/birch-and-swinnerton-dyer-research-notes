@@ -64,6 +64,7 @@ Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389
 | Note | What it shows | What it leaves open |
 | --- | --- | --- |
 | [The Selmer group at 11](../cycle-02.md) | Checks the stated hypotheses for a dimension-two result on 389.a1. | The result supplies no comparison with the complex leading coefficient. |
+| [The Selmer group of 433.a1 at 11](selmer-group-of-433a1-at-11.md) | Checks the hypotheses of an unconditional theorem giving dimension two and zero 11-primary Tate–Shafarevich group. | The arithmetic bound at 11 supplies no exact complex leading-term comparison. |
 | [The second cyclotomic coefficient](../cycle-04.md) | Reproduces 1252 modulo 1331 and compares it in a specified coordinate. | The comparison depends on the named generator, Euler factors and regulator normalization. |
 | [The 11-adic regulator from the points](../cycle-05.md) | Recomputes the first three base-11 digits in the stated normalization. | A finite-precision match gives no exact complex leading-term formula. |
 
