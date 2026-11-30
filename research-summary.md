@@ -69,3 +69,6 @@
 
 - [Cycle 22](cycle-22.md) Checked the combined cell calculation in Lean with the computed exponential and polynomial bands.
   The direct logarithm check catches a defect that the final printed interval hides.
+
+- [Cycle 23](cycle-23.md) Replayed all 3,008 integration cells in 47 blocks and recovered the finite integral.
+  Ordered coverage rejected four faults, including a substitution that keeps the count and subtotal unchanged.
