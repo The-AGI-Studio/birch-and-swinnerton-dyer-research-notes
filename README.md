@@ -47,6 +47,8 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 9](cycle-09.md) audits the analytic rank of 389.a1 using published theorems and the bounded second derivative. [Cycle 10](cycle-10.md) machine-checks the final step about the first nonzero coefficient.
 
+[Cycle 11](cycle-11.md) encloses the positive second derivative using only rational arithmetic.
+
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
 The original notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.
