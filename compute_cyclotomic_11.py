@@ -1,0 +1,207 @@
+"""Compute the T^2 coefficient of the cyclotomic 11-adic L-series of 389.a1."""
+
+from argparse import ArgumentParser
+from functools import lru_cache
+from math import comb, gcd
+
+from mpmath import iv
+
+CONDUCTOR = 389
+P = 11
+GAMMA = 12
+# LMFDB 389.a1, total real Neron period, with generous outward rounding.
+PERIOD = ("4.98042512171011015064", "4.98042512171011015065")
+
+
+def fourier_coefficients(limit):
+    """Coefficients by point counts and the prime-power Euler recurrence."""
+    prime = [True] * (limit + 1)
+    result = [0] + [1] * limit
+    for ell in range(2, limit + 1):
+        if not prime[ell]:
+            continue
+        for multiple in range(ell * ell, limit + 1, ell):
+            prime[multiple] = False
+        y_counts = [0] * ell
+        for y in range(ell):
+            y_counts[(y*y + y) % ell] += 1
+        affine = sum(y_counts[(x*x*x + x*x - 2*x) % ell] for x in range(ell))
+        trace = ell - affine
+        local_term = 0 if ell == CONDUCTOR else ell
+        power, previous, value = ell, 1, trace
+        while power <= limit:
+            for n in range(power, limit + 1, power):
+                if (n // power) % ell:
+                    result[n] *= value
+            power *= ell
+            previous, value = value, trace * value - local_term * previous
+    return result
+
+
+def projective_key(c, d):
+    """The bottom-row projective class modulo 389; 389 represents infinity."""
+    if d % CONDUCTOR == 0:
+        return CONDUCTOR
+    return (c * pow(d, -1, CONDUCTOR)) % CONDUCTOR
+
+
+def small_edges():
+    """Choose small primitive bottom rows, then lift to determinant one."""
+    rows = {CONDUCTOR: (1, 0), 0: (0, 1)}
+    for size in range(1, CONDUCTOR):
+        for c in range(1, size + 1):
+            for d in range(-size, size + 1):
+                if max(c, abs(d)) == size and gcd(c, d) == 1:
+                    rows.setdefault(projective_key(c, d), (c, d))
+        if len(rows) == CONDUCTOR + 1:
+            break
+    for key, (c, d) in rows.items():
+        if c == 0:
+            yield key, (1, 0), (0, 1)
+            continue
+        a = pow(d, -1, c) if c > 1 else 0
+        b = (a*d - 1) // c
+        yield key, (a, c), (b, d)
+
+
+def symbol_evaluator(omit_reflection):
+    """Reconstruct 4 times the real Neron-normalized symbol using enclosures."""
+    edges = list(small_edges())
+    denominators = {abs(d) for _, first, second in edges for _, d in (first, second)}
+    a = fourier_coefficients(85 * max(denominators))
+    if a[1:12] != [1, -2, -2, 2, -3, 4, -5, 0, 1, 6, -4]:
+        raise ValueError("Fourier coefficient control failed")
+    period = iv.mpf(PERIOD)
+
+    @lru_cache(maxsize=None)
+    def fourier_grid(m):
+        k = 85*m
+        ratio = iv.exp(-2*iv.pi / (m*iv.sqrt(CONDUCTOR)))
+        weights = [iv.mpf(0) for _ in range(m)]
+        power = ratio
+        for n in range(1, k + 1):
+            weights[n % m] += a[n] * power / n
+            power *= ratio
+        cosines = [iv.cos(2*iv.pi*j/m) for j in range(m)]
+        # For |a_n| <= 2n the Fourier tail is bounded by a geometric series.
+        tail = (2 * power / (1 - ratio)).b
+        values = []
+        for j in range(m):
+            value = sum(weight * cosines[(j*i) % m] for i, weight in enumerate(weights))
+            values.append(value + iv.mpf([-tail, tail]))
+        return values
+
+    def small_symbol(a, m):
+        if not m:
+            return 0
+        if m < 0:
+            a, m = -a, -m
+        # At the common height 1/(m sqrt(N)), the other endpoint is v/m,
+        # where a*N*v == -1 (mod m). The Fricke eigenvalue is -1.
+        v = -pow(a*CONDUCTOR, -1, m) % m if m > 1 else 0
+        grid = fourier_grid(m)
+        value = grid[a % m]
+        if not omit_reflection:
+            value += grid[v]
+        scaled = 4 * value / period
+        integer = round(float(scaled.mid))
+        radius = iv.mpf("0.000001")
+        if not (scaled.a > integer - radius and scaled.b < integer + radius):
+            raise ValueError(f"Symbol lattice control failed at {a}/{m}: {scaled}")
+        return integer
+
+    def evaluations():
+        for key, first, second in edges:
+            yield key, small_symbol(*first) - small_symbol(*second)
+
+    table = dict(evaluations())
+    for key in range(CONDUCTOR + 1):
+        c, d = (1, 0) if key == CONDUCTOR else (key, 1)
+        if table[key] + table[projective_key(d, -c)] != 0:
+            raise ValueError("Manin reversal control failed")
+        if table[key] + table[projective_key(d, -c-d)] + table[projective_key(-c-d, c)] != 0:
+            raise ValueError("Manin triangle control failed")
+
+    @lru_cache(maxsize=None)
+    def symbol(numerator, denominator):
+        # Follow continued-fraction convergents from infinity to the cusp.
+        u, v = numerator % denominator, denominator
+        older_num, older_den, last_num, last_den = 0, 1, 1, 0
+        total = 0
+        while v:
+            q, remainder = divmod(u, v)
+            num, den = q*last_num + older_num, q*last_den + older_den
+            determinant = num*last_den - den*last_num
+            total += table[projective_key(den, determinant*last_den)]
+            older_num, older_den, last_num, last_den = last_num, last_den, num, den
+            u, v = v, remainder
+        return total
+
+    if symbol(0, 1) != 0 or symbol(1, 11) != small_symbol(1, 11):
+        raise ValueError("Direct-cusp control failed")
+    print(f"Manin table: {len(table)} edges, largest small denominator {max(denominators)}")
+    return symbol
+
+
+def ordinary_root(modulus):
+    """Hensel-lift the unit root of X^2 + 4X + 11."""
+    root, precision = -4 % P, P
+    while precision < modulus:
+        digit = -((root*root + 4*root + P) // precision) * pow(2*root + 4, -1, P)
+        root += (digit % P) * precision
+        precision *= P
+    return root
+
+
+def truncation(symbol, level):
+    """Return the coefficients of 1,T,T^2 in P_level, modulo 11^(level-1)."""
+    modulus, conductor = P ** (level - 1), P ** level
+    inverse = pow(ordinary_root(modulus), -1, modulus)
+    multiplier = pow(inverse, level, modulus) * pow(4, -1, modulus)
+    exponents = {pow(GAMMA, j, conductor): j for j in range(modulus)}
+    coefficients = [0, 0, 0]
+    for a in range(1, conductor):
+        if a % P == 0:
+            continue
+        # Remove the Teichmuller factor by taking the (p-1)st power.
+        j = exponents[pow(a, P - 1, conductor)] * pow(P - 1, -1, modulus) % modulus
+        mass = multiplier * (symbol(a, conductor) - inverse * symbol(a, conductor // P))
+        for degree in range(3):
+            coefficients[degree] += mass * comb(j, degree)
+    return tuple(value % modulus for value in coefficients)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--omit-reflection", action="store_true",
+                        help="deliberately break the Fourier reconstruction")
+    options = parser.parse_args()
+    iv.dps = 45
+    try:
+        symbol = symbol_evaluator(options.omit_reflection)
+        for a in range(1, P):
+            if sum(symbol(a + j*P, P*P) for j in range(P)) != -4*symbol(a, P) - symbol(0, 1):
+                raise ValueError("Exact Hecke distribution control failed")
+        previous = None
+        for level in (2, 3, 4):
+            precision = P ** (level - 1)
+            current = truncation(symbol, level)
+            if previous and tuple(x % (precision // P) for x in current) != previous:
+                raise ValueError("Adjacent precision check failed")
+            print(f"mod {precision}: coefficients (1,T,T^2) = {current}", flush=True)
+            previous = current
+
+        # The first three digits are imported from Mazur–Stein–Tate, §4.3.
+        regulator_mst = 4 + 7*P + 6*P**2
+        logarithm_over_p = 1 - P*pow(2, -1, precision) + P**2*pow(3, -1, precision)
+        regulator = regulator_mst * pow(logarithm_over_p, -2, precision) % precision
+        euler = (1 - pow(ordinary_root(precision), -1, precision))**2 % precision
+        product = euler * regulator % precision
+        ratio = current[2] * pow(product, -1, precision) % precision
+        print(f"mod {precision}: Euler={euler}, regulator={regulator}, product={product}, ratio={ratio}")
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+
+
+if __name__ == "__main__":
+    main()
