@@ -29,6 +29,7 @@ Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389
 
 | Note | What it shows | What it leaves open |
 | --- | --- | --- |
+| [The second derivative for 433.a1](second-derivative-of-433a1.md) | Exact fractions enclose its positive ordinary second derivative, including both omitted parts. | The enclosure uses the cited Mellin identity and the exact lower vanishings. |
 | [An initial second-derivative enclosure](../cycle-03.md) | A floating-interval calculation encloses the ordinary second derivative near 1.5186. | The arithmetic depends on a numerical interval implementation and stated analytic inputs. |
 | [Real period, regulator and classical quotient](../cycle-07.md) | Computes an interval for the leading-term quotient containing one. | An isolated integer in a numerical interval does not identify an exact quotient. |
 | [The polynomial cancellation in the regulator bound](../cycle-08.md) | Lean verifies the polynomial identity behind the tail estimate. | It leaves the height and period analysis to the numerical argument. |

@@ -123,3 +123,9 @@
 
 - [Cycle 40](cycle-40.md) Computed sign +1 and a zero central modular symbol for the documented rank-two curve 433.a1.
   Reusing the old eigenvalue or changing a certificate multiplier was rejected. The second derivative was outside this calculation.
+
+- [Cycle 41](https://github.com/The-AGI-Studio/birch-and-swinnerton-dyer-research-notes/pull/3) Prepared a front-page reading guide with citations and a [mathematical topic index](notes/README.md).
+  The front page is in a pull request awaiting independent reading.
+
+- [A rational enclosure of the second derivative for 433.a1](notes/second-derivative-of-433a1.md) Used exact fractions to enclose the positive ordinary derivative with both tails.
+  Omitting either allowance failed. The general conjecture and the exact leading-term identity remain open.
