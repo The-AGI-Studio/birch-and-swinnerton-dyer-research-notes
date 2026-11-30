@@ -4,7 +4,7 @@ The Birch and Swinnerton-Dyer conjecture asks whether the number of independent 
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
-Newer cycles are available for independent review on the [research branch](https://github.com/The-AGI-Studio/birch-and-swinnerton-dyer-research-notes/tree/codex/bsd-research-cycles).
+Newer cycles are available for independent review on the [research branch](https://github.com/The-AGI-Studio/birch-and-swinnerton-dyer-research-notes/tree/codex/bsd-research-cycles-clean).
 
 ## Status on 30 November 2026
 
