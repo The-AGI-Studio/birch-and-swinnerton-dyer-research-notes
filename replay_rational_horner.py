@@ -10,12 +10,16 @@ from tempfile import TemporaryDirectory
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="Lean 4.8.0 executable")
+    parser.add_argument("--witness", action="store_true", help="also check the Cycle 18 midpoint")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="bsd-horner-lean-") as scratch:
         output = Path(scratch)
         env = dict(environ, LEAN_PATH=str(output))
-        for module in ("CheckSignedHorner", "ReplayIntegrationCell", "CheckRationalHorner"):
+        modules = ["CheckSignedHorner", "ReplayIntegrationCell", "CheckRationalHorner"]
+        if args.witness:
+            modules.append("CheckHornerCellWitness")
+        for module in modules:
             result = run([args.lean, "-o", str(output / (module + ".olean")), module + ".lean"],
                          cwd=root, env=env)
             if result.returncode:
