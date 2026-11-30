@@ -147,3 +147,6 @@
 
 - [Two rank-two elliptic curves side by side](notes/two-rank-two-elliptic-curves-compared.md) Compares the documented ranks, independent computations, and what remains open for 389.a1 and 433.a1.
   Their different regulators both give quotient 1 modulo 1331 with the common Euler multiplier; interchanging the regulators fails.
+
+- [The real regulator and classical quotient of 433.a1](notes/real-regulator-and-quotient-of-433a1.md) Uses exact duplication and bounded rational logarithms to enclose the regulator and get a quotient interval [0.990090312459, 1.009865287279].
+  Both planted errors fail. The only integer in the interval is 1, while the interval supplies no integrality or 11-adic valuation.
