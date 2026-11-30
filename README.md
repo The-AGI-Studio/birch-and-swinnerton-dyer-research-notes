@@ -49,6 +49,8 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 11](cycle-11.md) encloses the positive second derivative using only rational arithmetic. [Cycle 12](cycle-12.md) checks two exact tail-budget comparisons in Lean.
 
+[Cycle 13](cycle-13.md) replays one complete integration cell in Lean.
+
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
 The original notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.
