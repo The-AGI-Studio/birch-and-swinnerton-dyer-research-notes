@@ -141,3 +141,6 @@
 
 - [The L-function of an elliptic curve and its central zero](notes/the-lfunction-and-its-central-zero.md) Introduces the point counts, Euler factors, analytic continuation and Taylor order needed for the pilot.
   Five points modulo 2 give the local trace −2. Adding a constant to the Taylor model preserves its second derivative but changes its order to zero.
+
+- [The 11-adic quadratic coefficient and regulator of 433.a1](notes/the-11-adic-coefficient-and-regulator-of-433a1.md) Recomputes 985 for the coefficient and 307 for the generator-normalized regulator modulo 1331; the Euler-adjusted quotient is 1.
+  Omitting the reflected sum or changing the sigma parameter is rejected. The finite comparison agrees with the published Selmer result at 11.

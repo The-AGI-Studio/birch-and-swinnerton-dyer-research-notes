@@ -13,7 +13,14 @@ GAMMA = 12
 PERIOD = ("4.98042512171011015064", "4.98042512171011015065")
 
 
-def fourier_coefficients(limit):
+def trace_389(ell):
+    y_counts = [0] * ell
+    for y in range(ell):
+        y_counts[(y*y + y) % ell] += 1
+    return ell - sum(y_counts[(x*x*x + x*x - 2*x) % ell] for x in range(ell))
+
+
+def fourier_coefficients(limit, conductor=CONDUCTOR, trace_function=trace_389):
     """Coefficients by point counts and the prime-power Euler recurrence."""
     prime = [True] * (limit + 1)
     result = [0] + [1] * limit
@@ -22,12 +29,8 @@ def fourier_coefficients(limit):
             continue
         for multiple in range(ell * ell, limit + 1, ell):
             prime[multiple] = False
-        y_counts = [0] * ell
-        for y in range(ell):
-            y_counts[(y*y + y) % ell] += 1
-        affine = sum(y_counts[(x*x*x + x*x - 2*x) % ell] for x in range(ell))
-        trace = ell - affine
-        local_term = 0 if ell == CONDUCTOR else ell
+        trace = trace_function(ell)
+        local_term = 0 if ell == conductor else ell
         power, previous, value = ell, 1, trace
         while power <= limit:
             for n in range(power, limit + 1, power):
@@ -38,22 +41,22 @@ def fourier_coefficients(limit):
     return result
 
 
-def projective_key(c, d):
-    """The bottom-row projective class modulo 389; 389 represents infinity."""
-    if d % CONDUCTOR == 0:
-        return CONDUCTOR
-    return (c * pow(d, -1, CONDUCTOR)) % CONDUCTOR
+def projective_key(c, d, conductor=CONDUCTOR):
+    """The bottom-row projective class with a final index for infinity."""
+    if d % conductor == 0:
+        return conductor
+    return (c * pow(d, -1, conductor)) % conductor
 
 
-def small_edges():
+def small_edges(conductor=CONDUCTOR):
     """Choose small primitive bottom rows, then lift to determinant one."""
-    rows = {CONDUCTOR: (1, 0), 0: (0, 1)}
-    for size in range(1, CONDUCTOR):
+    rows = {conductor: (1, 0), 0: (0, 1)}
+    for size in range(1, conductor):
         for c in range(1, size + 1):
             for d in range(-size, size + 1):
                 if max(c, abs(d)) == size and gcd(c, d) == 1:
-                    rows.setdefault(projective_key(c, d), (c, d))
-        if len(rows) == CONDUCTOR + 1:
+                    rows.setdefault(projective_key(c, d, conductor), (c, d))
+        if len(rows) == conductor + 1:
             break
     for key, (c, d) in rows.items():
         if c == 0:
@@ -64,19 +67,23 @@ def small_edges():
         yield key, (a, c), (b, d)
 
 
-def symbol_evaluator(omit_reflection):
-    """Reconstruct 4 times the real Neron-normalized symbol using enclosures."""
-    edges = list(small_edges())
+def symbol_evaluator(omit_reflection, *, conductor=CONDUCTOR, period=None,
+                     coefficient_function=fourier_coefficients,
+                     prefix=(1, -2, -2, 2, -3, 4, -5, 0, 1, 6, -4),
+                     symbol_scale=4, relation_check=None):
+    """Reconstruct a fixed multiple of the real Neron-normalized symbol using enclosures."""
+    edges = list(small_edges(conductor))
     denominators = {abs(d) for _, first, second in edges for _, d in (first, second)}
-    a = fourier_coefficients(85 * max(denominators))
-    if a[1:12] != [1, -2, -2, 2, -3, 4, -5, 0, 1, 6, -4]:
+    a = coefficient_function(85 * max(denominators))
+    if tuple(a[1:1+len(prefix)]) != prefix:
         raise ValueError("Fourier coefficient control failed")
-    period = iv.mpf(PERIOD)
+    if period is None:
+        period = iv.mpf(PERIOD)
 
     @lru_cache(maxsize=None)
     def fourier_grid(m):
         k = 85*m
-        ratio = iv.exp(-2*iv.pi / (m*iv.sqrt(CONDUCTOR)))
+        ratio = iv.exp(-2*iv.pi / (m*iv.sqrt(conductor)))
         weights = [iv.mpf(0) for _ in range(m)]
         power = ratio
         for n in range(1, k + 1):
@@ -98,12 +105,12 @@ def symbol_evaluator(omit_reflection):
             a, m = -a, -m
         # At the common height 1/(m sqrt(N)), the other endpoint is v/m,
         # where a*N*v == -1 (mod m). The Fricke eigenvalue is -1.
-        v = -pow(a*CONDUCTOR, -1, m) % m if m > 1 else 0
+        v = -pow(a*conductor, -1, m) % m if m > 1 else 0
         grid = fourier_grid(m)
         value = grid[a % m]
         if not omit_reflection:
             value += grid[v]
-        scaled = 4 * value / period
+        scaled = symbol_scale * value / period
         integer = round(float(scaled.mid))
         radius = iv.mpf("0.000001")
         if not (scaled.a > integer - radius and scaled.b < integer + radius):
@@ -115,12 +122,15 @@ def symbol_evaluator(omit_reflection):
             yield key, small_symbol(*first) - small_symbol(*second)
 
     table = dict(evaluations())
-    for key in range(CONDUCTOR + 1):
-        c, d = (1, 0) if key == CONDUCTOR else (key, 1)
-        if table[key] + table[projective_key(d, -c)] != 0:
+    for key in range(conductor + 1):
+        c, d = (1, 0) if key == conductor else (key, 1)
+        if table[key] + table[projective_key(d, -c, conductor)] != 0:
             raise ValueError("Manin reversal control failed")
-        if table[key] + table[projective_key(d, -c-d)] + table[projective_key(-c-d, c)] != 0:
+        if table[key] + table[projective_key(d, -c-d, conductor)] + table[projective_key(-c-d, c, conductor)] != 0:
             raise ValueError("Manin triangle control failed")
+
+    if relation_check is not None:
+        relation_check(table)
 
     @lru_cache(maxsize=None)
     def symbol(numerator, denominator):
@@ -132,7 +142,7 @@ def symbol_evaluator(omit_reflection):
             q, remainder = divmod(u, v)
             num, den = q*last_num + older_num, q*last_den + older_den
             determinant = num*last_den - den*last_num
-            total += table[projective_key(den, determinant*last_den)]
+            total += table[projective_key(den, determinant*last_den, conductor)]
             older_num, older_den, last_num, last_den = last_num, last_den, num, den
             u, v = v, remainder
         return total
@@ -153,11 +163,11 @@ def ordinary_root(modulus):
     return root
 
 
-def truncation(symbol, level):
+def truncation(symbol, level, symbol_scale=4):
     """Return the coefficients of 1,T,T^2 in P_level, modulo 11^(level-1)."""
     modulus, conductor = P ** (level - 1), P ** level
     inverse = pow(ordinary_root(modulus), -1, modulus)
-    multiplier = pow(inverse, level, modulus) * pow(4, -1, modulus)
+    multiplier = pow(inverse, level, modulus) * pow(symbol_scale, -1, modulus)
     exponents = {pow(GAMMA, j, conductor): j for j in range(modulus)}
     coefficients = [0, 0, 0]
     for a in range(1, conductor):

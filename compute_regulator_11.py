@@ -39,11 +39,11 @@ def formal_curve():
     return omega, power_series_product(omega, unit_inverse(s))
 
 
-def sigma_over_t(c, omega, x_scaled):
+def sigma_over_t(c, omega, x_scaled, a1=0):
     """Solve (d/omega)(d log(sigma)/omega)=-(x+c), sigma=t+O(t^3)."""
     if x_scaled[:2] != [1, 0]:
         raise ValueError("Unexpected Laurent principal part")
-    integrated = [Q(1), Q(0)]
+    integrated = [Q(1), Q(-a1, 2)]
     for n in range(2, DEGREE+1):
         integrated.append(-(x_scaled[n] + c*omega[n-2]) / (n-1))
     # This product is t*d log(sigma)/dt; its constant term is 1.
@@ -56,11 +56,11 @@ def sigma_over_t(c, omega, x_scaled):
     return sigma
 
 
-def fit_sigma():
-    omega, x_scaled = formal_curve()
+def fit_sigma(formal_series=formal_curve, a1=0):
+    omega, x_scaled = formal_series()
     candidates = []
     for c in range(P**2):
-        series = sigma_over_t(c, omega, x_scaled)
+        series = sigma_over_t(c, omega, x_scaled, a1)
         if all(value.denominator % P != 0 for value in series):
             candidates.append((c, series))
     if len(candidates) != 1:
@@ -85,9 +85,9 @@ def add(left, right):
     return u, slope*(x-u) - y - 1
 
 
-def multiply_by_16(point):
+def multiply_by_16(point, group_add=add):
     for _ in range(4):
-        point = add(point, point)
+        point = group_add(point, point)
     if point is None:
         raise ValueError("Unexpected point at infinity")
     return point
@@ -105,9 +105,13 @@ def logarithm_over_p(unit):
     return (log // P) * pow(P-1, -1, MODULUS) % MODULUS
 
 
-def height(point, sigma):
-    x, y = multiply_by_16(point)
-    if y*y+y != x*x*x+x*x-2*x:
+def on_389_curve(x, y):
+    return y*y+y == x*x*x+x*x-2*x
+
+
+def height(point, sigma, group_add=add, on_curve=on_389_curve):
+    x, y = multiply_by_16(point, group_add)
+    if not on_curve(x, y):
         raise ValueError("Rational point control failed")
     d = isqrt(x.denominator)
     if d*d != x.denominator or d % P != 0 or y.denominator != d**3:
