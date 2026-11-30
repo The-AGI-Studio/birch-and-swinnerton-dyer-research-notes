@@ -41,7 +41,7 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Three ranked research directions and the first exact computation](cycle-01.md) records the finite-field obstruction that rules out applying the October low-corank claim to 389.a1, together with the independent-point calculation and its failed controls. The [replay script](check_389a1.py) requires only Python 3.8 or newer.
 
-[Cycle 2](cycle-02.md) checks the unconditional Selmer result for 389.a1 at 11 and states the missing comparison with the complex second derivative. The [source audit](sources.md) records the scope, date and evidence for each cited claim.
+[Cycle 2](cycle-02.md) checks the unconditional Selmer result for 389.a1 at 11 and states the missing comparison with the complex second derivative. [Cycle 3](cycle-03.md) computes that derivative with a numerical error bound and a rank-zero control. The [source audit](sources.md) records the scope, date and evidence for each cited claim.
 
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem and a non-authoring reviewer tries unsuccessfully to break it. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 

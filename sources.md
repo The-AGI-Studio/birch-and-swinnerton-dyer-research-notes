@@ -2,7 +2,7 @@
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
-[Problem and literature map](README.md) · [Cycle 1](cycle-01.md) · [Cycle 2](cycle-02.md)
+[Problem and literature map](README.md) · [Cycle 1](cycle-01.md) · [Cycle 2](cycle-02.md) · [Cycle 3](cycle-03.md)
 
 Checked 30 November 2026. We reopened **25 distinct external URLs** in the Cycle 1 publication, counting distinct PDF page anchors. **24 opened, one was repaired, and none were dropped without replacement.** The DOI redirect for Burungale–Castella–Skinner was inaccessible in the source check. The replacement is a checked author-hosted copy of the published journal version with the same DOI on the title page. Published attributions below indicate the form of the evidence and which claim it supports.
 
@@ -40,3 +40,12 @@ Checked 30 November 2026. We reopened **25 distinct external URLs** in the Cycle
 | Nonzero 11-adic regulator with first 11-adic digit 4 in the displayed normalization. | Barry Mazur, William Stein and John Tate, 2006. Published *Documenta Mathematica* article, §4.3. | [Author-hosted journal article](https://wstein.org/papers/pheight/pheight.pdf) |
 
 The integral Iwasawa statement and its analytic-rank limitation use the journal offprint already listed above. The arithmetic deductions and negative control are documented in [Cycle 2](cycle-02.md).
+
+## Additional Cycle 3 sources
+
+| Claim or input checked | Author, date and evidence | Link checked |
+| --- | --- | --- |
+| Numerical evaluation of motivic L-functions and their derivatives using a Mellin transform and a functional equation. | Tim Dokchitser, 30 July 2002 author manuscript of the 2004 *Experimental Mathematics* paper. | [Author manuscript](https://arxiv.org/abs/math/0207280) |
+| Absolute local Simpson error from a fourth-derivative bound. | NIST Digital Library of Mathematical Functions, §3.5(i), equation 3.5.6. Reference formula read 30 November 2026. | [Quadrature reference](https://dlmf.nist.gov/3.5) |
+| Numerical interval semantics for elementary arithmetic. | mpmath 1.3.0 project documentation, read 30 November 2026. Implementation documentation. It describes interval support as experimental. | [Interval context](https://www.mpmath.org/doc/current/contexts.html) |
+| Equation, conductor, split multiplicative reduction, rank zero and numerical central value for control 11a1 (LMFDB 11.a2). | L-functions and Modular Forms Database, checked 30 November 2026. Curated database and reference computation. | [11a1](https://www.lmfdb.org/EllipticCurve/Q/11a1/) |
