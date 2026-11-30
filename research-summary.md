@@ -144,3 +144,6 @@
 
 - [The 11-adic quadratic coefficient and regulator of 433.a1](notes/the-11-adic-coefficient-and-regulator-of-433a1.md) Recomputes 985 for the coefficient and 307 for the generator-normalized regulator modulo 1331; the Euler-adjusted quotient is 1.
   Omitting the reflected sum or changing the sigma parameter is rejected. The finite comparison agrees with the published Selmer result at 11.
+
+- [Two rank-two elliptic curves side by side](notes/two-rank-two-elliptic-curves-compared.md) Compares the documented ranks, independent computations, and what remains open for 389.a1 and 433.a1.
+  Their different regulators both give quotient 1 modulo 1331 with the common Euler multiplier; interchanging the regulators fails.

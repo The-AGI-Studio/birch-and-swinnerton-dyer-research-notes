@@ -74,6 +74,7 @@ For a first reading, start with [the L-function and its central zero](the-lfunct
 
 | Note | What it shows | What it leaves open |
 | --- | --- | --- |
+| [Two rank-two elliptic curves side by side](two-rank-two-elliptic-curves-compared.md) | Compares the checked zeros, derivative enclosures, Selmer dimensions and cyclotomic residues. | Neither case supplies the exact complex leading-term formula or settles the general conjecture. |
 | [What is known for elliptic curves of rank two](what-is-known-in-rank-two.md) | Places the two examples, prime-specific Selmer results and the conjectural complex leading term side by side. | No exact equality follows from the reported real interval or from a single primary vanishing. |
 | [The mathematical dependencies still open](../cycle-30.md) | Maps each calculation to its next missing implication. | More cells cannot establish global finiteness of Tate–Shafarevich or the general conjecture. |
 | [The conjecture, established results and recent literature](../README.md) | States the rank and leading-term assertions and introduces the literature. | It is a guide to the problem and its literature. |
