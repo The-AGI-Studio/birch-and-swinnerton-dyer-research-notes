@@ -1,6 +1,6 @@
 # Cycle 9 · Why the central zero has order two
 
-We checked why the L-function of 389.a1 has a double zero at its centre. Published theorems rule out orders zero and one for this curve, and a numerical enclosure puts the second derivative strictly above zero. This accounts for the rank comparison on one curve and leaves the exact leading-term formula and the general conjecture unresolved.
+We checked why the L-function of 389.a1 has a double zero at its centre. Published theorems combine with the [Cycle 1 calculation](cycle-01.md) that this curve has at least two independent rational points to rule out orders zero and one, and a numerical enclosure puts the second derivative strictly above zero. This accounts for the rank comparison on one curve and leaves the exact leading-term formula and the general conjecture unresolved.
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 

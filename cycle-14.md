@@ -8,7 +8,7 @@ We tested a model of the rounding rule used to keep the integration bounds safe.
 
 ## What Lean checks
 
-Write $`D(n,S)`$ for Lean's integer division with a positive divisor $`S`$. Its remainder lies between 0 inclusive and $`S`$ exclusive. The model uses $`f=D(n,S)`$ and $`c=-D(-n,S)`$. Lean checks the following for every signed integer $`n`$ and positive integer $`S`$. [Lean 4.8.0, integer division and remainder lemmas](https://github.com/leanprover/lean4/blob/v4.8.0/src/Init/Data/Int/DivModLemmas.lean#L374-L400)
+Write $`D(n,S)`$ for Lean's integer division with a positive divisor $`S`$. Its remainder lies between 0 inclusive and $`S`$ exclusive. The model uses $`f=D(n,S)`$ and $`c=-D(-n,S)`$. Lean checks the following for every signed integer $`n`$ and positive integer $`S`$. [Lean 4.8.0, integer division and remainder lemmas](https://github.com/leanprover/lean4/blob/v4.8.0/src/Init/Data/Int/DivModLemmas.lean#L419-L436)
 
 ```math
 Sf\leq n<Sf+S,\qquad Sc-S<n\leq Sc.

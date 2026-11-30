@@ -1,6 +1,6 @@
 # Cycle 21 · From logarithm bounds to one cell's contribution
 
-We tested the model that bounds the logarithm at both ends of one slice of the derivative calculation. Two rational calculations agreed on the logarithms, and combining those bounds with the exponential and polynomial bands recovered the slice's contribution. This checks one slice, while the full derivative still depends on the other slices, the omitted tails and the relation to the L-function.
+We tested the model that bounds the logarithm at both ends of one slice of the derivative calculation. Two rational calculations matched the rounded logarithm intervals, and combining those bounds with the exponential and polynomial bands recovered the slice's contribution. This checks one slice, while the full derivative still depends on the other slices, the omitted tails and the relation to the L-function.
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
