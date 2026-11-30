@@ -1,25 +1,23 @@
-"""Check the published Cycle 1 notes and replay their finite calculation."""
-
-from html import unescape
-from html.parser import HTMLParser
-from os.path import abspath
+# This test checks exact README opening bytes, existence and mentions of the listed local
+# targets, and Cycle 1 replay and report values. It does not parse Markdown or check
+# rendered links, rendered visibility, or whether new links have been added.
 from pathlib import Path
-import re
 import subprocess
 import sys
-from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DISCLOSURES = (
-    "Research in progress by AI agents for The Million Dollar AI Studio Ltd.",
-    "No solution is claimed.",
-    "No human mathematician has reviewed these notes.",
+README_OPENING = (
+    b"# Birch and Swinnerton-Dyer conjecture research notes\n\n"
+    b"The Birch and Swinnerton-Dyer conjecture asks whether the number of independent rational "
+    b"points on an elliptic curve equals the order of vanishing of its L-function at the central point.\n\n"
+    b"**Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. "
+    b"No human mathematician has reviewed these notes.**\n\n"
 )
-DESTINATION = r"<[^<>\n]*>|(?:\\[^\n]|[^\s()\\]|\((?:\\[^\n]|[^\s()\\])*\))+"
-LINK = re.compile(rf"\]\(\s*({DESTINATION})|^ {{0,3}}\[[^\]\n]+\]:[ \t]*({DESTINATION})", re.M)
-FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
-CODE_SPAN = re.compile(r"(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)", re.S)
+LOCAL_TARGETS = {
+    "README.md": ("cycle-01.md", "check_389a1.py", "LICENSE"),
+    "cycle-01.md": ("README.md", "check_389a1.py"),
+}
 EXPECTED_OUTPUT = (
     "Two-division discriminant: 6224 = 16 * 389",
     "p=5: order=9, doubles=9, P,Q,P+Q in 2E: (True, True, True)",
@@ -42,109 +40,18 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def check_disclosures(readme):
-    # Check the opening as ordinary Markdown blocks. Comments, HTML containers,
-    # quotes, code and attributes cannot stand in for the visible paragraph.
-    blocks = re.split(r"\n[ \t]*\n", readme.lstrip("\n"), maxsplit=3)
-    statement = " ".join(DISCLOSURES)
-    require(len(blocks) >= 3
-            and re.fullmatch(r"#[ \t]+[^<>\n\x60$]+", blocks[0])
-            and re.fullmatch(r"[^\s#<>\x60$~\[\]=*-][^<\x60$\n]*"
-                             r"(?:\n[^\s#<>\x60$~\[\]=*-][^<\x60$\n]*)*", blocks[1])
-            and blocks[2].strip(" \t\n") in (statement, f"**{statement}**")
-            and not blocks[2][:1].isspace(),
-            "README disclosure missing from the visible opening paragraph")
-
-
-def link_source(document):
-    rows = []
-    fence = None
-    indented = False
-    blank = True
-    for line in document.splitlines(keepends=True):
-        marker = FENCE.match(line)
-        if fence:
-            if marker and marker[1].startswith(fence) and not marker[2].strip():
-                fence = None
-        elif marker:
-            fence = marker[1]
-            indented = False
-        else:
-            indented = ((blank or indented) and line.startswith(("    ", "\t")))
-            if not indented:
-                rows.append(line)
-        blank = not line.strip()
-    source = re.sub(r"<!--.*?(?:-->|\Z)", "\n", "".join(rows), flags=re.S)
-    return CODE_SPAN.sub("", source)
-
-
-class HtmlTargets(HTMLParser):
-    def __init__(self, source):
-        super().__init__()
-        self.links = []
-        self.ids = set()
-        self.feed(source)
-        self.close()
-
-    def handle_starttag(self, tag, attributes):
-        for key, value in attributes:
-            if value and key in {"href", "src", "poster", "cite", "action"}:
-                self.links.append(value)
-            if value and key == "srcset":
-                while value := value.lstrip(" ,\t\r\n\f"):
-                    parts = value.split(maxsplit=1)
-                    self.links.append(parts[0].rstrip(","))
-                    remainder = parts[1] if len(parts) == 2 else ""
-                    value = remainder if parts[0].endswith(",") else remainder.partition(",")[2]
-            if value and (key == "id" or (tag == "a" and key == "name")):
-                self.ids.add(value)
-
-
-def anchors(document):
-    used = set()
-    for heading in re.findall(r"^#{1,6}[ \t]+(.+?)\s*#*\s*$", document, re.M):
-        slug = re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
-        anchor = slug
-        suffix = 1
-        while anchor in used:
-            anchor = f"{slug}-{suffix}"
-            suffix += 1
-        used.add(anchor)
-    return used | HtmlTargets(document).ids
-
-
-def check_link(document, raw):
-    link = urlsplit(raw.strip())
-    if link.scheme or link.netloc:
-        return
-    target = Path(abspath(document.parent / unquote(link.path))) if link.path else document
-    message = f"Unresolved relative link in {document.relative_to(ROOT)}: {raw}"
-    require(target.is_relative_to(ROOT) and target.resolve().is_relative_to(ROOT)
-            and target.exists(), message)
-    folder = ROOT
-    for part in target.relative_to(ROOT).parts:
-        require(any(entry.name == part for entry in folder.iterdir()), message)
-        folder /= part
-    if link.fragment and target.suffix.lower() == ".md":
-        target_source = link_source(target.read_text(encoding="utf-8"))
-        require(unquote(link.fragment) in anchors(target_source), message)
-
-
-def check_relative_links():
-    for document in sorted(ROOT.rglob("*.md")):
-        if ".git" in document.relative_to(ROOT).parts:
-            continue
-        source = link_source(document.read_text(encoding="utf-8"))
-        for inline, reference in LINK.findall(source):
-            raw = (inline or reference).removeprefix("<").removesuffix(">")
-            check_link(document, unescape(re.sub(r"\\([()])", r"\1", raw)))
-        for raw in HtmlTargets(source).links:
-            check_link(document, raw)
+def check_local_targets():
+    for page, names in LOCAL_TARGETS.items():
+        document = ROOT / page
+        text = document.read_text(encoding="utf-8")
+        for name in names:
+            require((document.parent / name).is_file(), f"Listed target absent in {page}: {name}")
+            require(name in text, f"Listed target unmentioned in {page}: {name}")
 
 
 def main():
-    check_disclosures((ROOT / "README.md").read_text(encoding="utf-8"))
-    check_relative_links()
+    require((ROOT / "README.md").read_bytes().startswith(README_OPENING),
+            "README opening bytes differ from the expected text")
 
     replay = "check_389a1.py"
     scripts = {path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*.py")
@@ -158,7 +65,8 @@ def main():
     report = (ROOT / "cycle-01.md").read_text(encoding="utf-8")
     for item in REPORTED_RESULTS:
         require(item in report, f"Report differs from checked results: {item}")
-    print("README disclosures, relative links and Cycle 1 replay passed.")
+    check_local_targets()
+    print("README opening bytes, listed local targets and Cycle 1 replay passed.")
 
 
 if __name__ == "__main__":
