@@ -120,3 +120,6 @@
 
 - [The double zero of the L-function of 389.a1](double-zero-of-389a1.md) Gives two routes to the lower zeros and a rational enclosure of the second derivative for a previously documented result.
   Includes hand calculations, exact references, and an appendix for replaying the computations.
+
+- [Cycle 40](cycle-40.md) Computed sign +1 and a zero central modular symbol for the documented rank-two curve 433.a1.
+  Reusing the old eigenvalue or changing a certificate multiplier was rejected. The second derivative was outside this calculation.
