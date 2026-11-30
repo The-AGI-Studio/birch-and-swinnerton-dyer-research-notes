@@ -1,6 +1,6 @@
 # Cycle 4 · The second cyclotomic coefficient at 11
 
-We tested a second-order coefficient for the elliptic curve 389.a1 using arithmetic at the prime 11. The calculation gives 1252 modulo 1331, which matches the value predicted by the published regulator in the same units. This checks the 11-adic calculation for one curve and leaves its connection to the complex derivative unresolved.
+We tested a second-order coefficient for the elliptic curve 389.a1 using arithmetic at the prime 11. The calculation gives 1252 modulo 1331, matching the product of the local Euler multiplier and the published regulator after conversion to the stated cyclotomic coordinate. This checks the 11-adic calculation for one curve and leaves its connection to the complex derivative unresolved.
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 

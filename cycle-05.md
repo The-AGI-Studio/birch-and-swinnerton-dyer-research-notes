@@ -1,6 +1,6 @@
 # Cycle 5 · Recomputing the 11-adic regulator
 
-We recalculated a measure of how two rational points on 389.a1 pair with each other in 11-adic arithmetic. Computing it directly from the points reproduced all three published base-11 digits and gave the same value used in Cycle 4. This checks one input to the formula for this curve and leaves the link to the complex L-function open.
+We recalculated a measure of how two rational points on 389.a1 pair with each other in 11-adic arithmetic. Computing it directly from the points reproduced the first three base-11 digits in the published table and gave the same value used in Cycle 4. This checks one input to the formula for this curve and leaves the link to the complex L-function open.
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
