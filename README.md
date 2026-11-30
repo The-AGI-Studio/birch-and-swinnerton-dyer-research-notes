@@ -45,7 +45,7 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 7](cycle-07.md) combines the real period, regulator and second derivative to enclose the classical quotient. [Cycle 8](cycle-08.md) checks the exact polynomial certificate used in the regulator bound.
 
-[Cycle 9](cycle-09.md) audits the analytic rank of 389.a1 using published theorems and the bounded second derivative.
+[Cycle 9](cycle-09.md) audits the analytic rank of 389.a1 using published theorems and the bounded second derivative. [Cycle 10](cycle-10.md) machine-checks the final step about the first nonzero coefficient.
 
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
