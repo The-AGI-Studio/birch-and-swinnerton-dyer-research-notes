@@ -4,6 +4,8 @@ The Birch and Swinnerton-Dyer conjecture asks whether the number of independent 
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
+These notes use cited theorems and reproducible derivative bounds to explain the documented double zeros of the L-functions for elliptic curves 389.a1 and 433.a1.
+
 ## Status on 30 November 2026
 
 The general conjecture remains open. The Clay Mathematics Institute lists it as unsolved. OpenAI's 7 October preprint claims the full formula when the Selmer corank is at most one at some prime, a condition that excludes every curve of algebraic rank at least two. In their 8 November preprint, Ashay Burungale and Ye Tian prove that finiteness of the full 2-power Selmer group implies a nonzero central L-value for a rational elliptic curve with an abelian two-division field. They credit OpenAI’s quadratic-twist deformation approach and prove this narrower rank-zero converse. Xin Wan, Zerui Xiang and Ruichen Xu’s 22 November preprint claims the full Birch–Swinnerton-Dyer leading-term formula for elliptic curves over the rationals with complex multiplication and analytic rank one. We found no refereed acceptance or independent proof-assistant verification of a general solution. [Clay Mathematics Institute](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/) · [OpenAI manuscript](https://aixiv.online/abs/2610.00532) · [Burungale and Tian](https://arxiv.org/abs/2611.11566v1) · [Wan, Xiang and Xu](https://arxiv.org/abs/2611.29641v1)
@@ -59,6 +61,6 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 21](cycle-21.md) checks the logarithm endpoints and reconstructs the contribution of one cell. [Cycle 22](cycle-22.md) checks the combined contribution in Lean and catches a rounding error hidden by the final interval.
 
-For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
+For claims made in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
-The original notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.
+The notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.

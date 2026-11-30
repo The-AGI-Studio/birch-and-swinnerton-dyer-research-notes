@@ -129,3 +129,6 @@
 
 - [A rational enclosure of the second derivative for 433.a1](notes/second-derivative-of-433a1.md) Used exact fractions to enclose the positive ordinary derivative with both tails.
   Omitting either allowance failed. The general conjecture and the exact leading-term identity remain open.
+
+- [Rounding both allowances for 433.a1 in Lean](notes/rounding-certificate-for-433a1.md) Checked both rounded allowances and enclosed the quadratic coefficient in [0.9376406514186, 0.9563497737749].
+  Either zero budget was rejected. The analytic identity and finite mesh inputs come from the companion note.

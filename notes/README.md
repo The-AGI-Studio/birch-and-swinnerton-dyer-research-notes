@@ -1,6 +1,8 @@
 # Notes on the Birch and Swinnerton-Dyer conjecture
 
-Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389a1.md). It leads from the curve and its rational points to the two lower vanishings and the positive quadratic coefficient. Cremona and the LMFDB already document that order of vanishing. The notes below give different ways to check pieces of the calculation and explain the remaining mathematical gaps.
+These notes use cited theorems and reproducible derivative bounds to explain the documented double zeros of the L-functions for elliptic curves 389.a1 and 433.a1.
+
+Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389a1.md), then compare the [second-derivative calculation for 433.a1](second-derivative-of-433a1.md).
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
@@ -23,13 +25,14 @@ Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389
 | [Reassembling the central-symbol certificate](../cycle-36.md) | Lean checks all 325 target terms and a nonzero control functional at level 11. | The formal check concerns row relations, with the analytic pairing supplied by citation. |
 | [A split node and the first-derivative zero](../cycle-37.md) | Computes opposite root-number signs and combines the positive sign with the central zero. | The analytic functional equation is cited. |
 | [The sign and coefficient deduction in Lean](../cycle-38.md) | Checks finite tangent slopes and a first-degree product identity. | The actual L-function and real or complex differentiation are outside the finite model. |
-| [Central vanishing for 433.a1](../cycle-40.md) | Transfers the sign and symbol calculation to conductor 433 using a new eigenvalue and certificate. | The first two exact zeros give a lower bound on the order. The second derivative is separate. |
+| [Central vanishing for 433.a1](../cycle-40.md) | Transfers the sign and symbol calculation to conductor 433 using that curve's eigenvalue and certificate. | The first two exact zeros give a lower bound on the order. The second derivative is separate. |
 
 ## The ordinary second derivative and its error bounds
 
 | Note | What it shows | What it leaves open |
 | --- | --- | --- |
 | [The second derivative for 433.a1](second-derivative-of-433a1.md) | Exact fractions enclose its positive ordinary second derivative, including both omitted parts. | The enclosure uses the cited Mellin identity and the exact lower vanishings. |
+| [Rounding both allowances for 433.a1 in Lean](rounding-certificate-for-433a1.md) | Checks the two allowances and transfers the integral interval to the positive quadratic coefficient. | The interval inputs and analytic identification of the derivative are separate. |
 | [An initial second-derivative enclosure](../cycle-03.md) | A floating-interval calculation encloses the ordinary second derivative near 1.5186. | The arithmetic depends on a numerical interval implementation and stated analytic inputs. |
 | [Real period, regulator and classical quotient](../cycle-07.md) | Computes an interval for the leading-term quotient containing one. | An isolated integer in a numerical interval does not identify an exact quotient. |
 | [The polynomial cancellation in the regulator bound](../cycle-08.md) | Lean verifies the polynomial identity behind the tail estimate. | It leaves the height and period analysis to the numerical argument. |
