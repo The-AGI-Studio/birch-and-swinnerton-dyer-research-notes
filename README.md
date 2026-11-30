@@ -57,6 +57,8 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 19](cycle-19.md) replays the rational arithmetic for the exponential input band of one cell. [Cycle 20](cycle-20.md) checks the constants, Taylor arithmetic and endpoint updates in Lean.
 
+[Cycle 21](cycle-21.md) checks the logarithm endpoints and reconstructs the contribution of one cell.
+
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
 The original notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.
