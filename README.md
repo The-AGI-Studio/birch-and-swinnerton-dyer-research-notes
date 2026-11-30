@@ -43,6 +43,8 @@ In particular, $`L(C,1)=0`$ if and only if $`C(\mathbb{Q})`$ is infinite. Wiles 
 
 [Cycle 4](cycle-04.md) computes the second cyclotomic coefficient at 11 and compares it with the published regulator. [Cycle 5](cycle-05.md) recomputes that regulator from the curve and its rational points. [Cycle 6](cycle-06.md) machine-checks the finite calculation at 11 with Lean.
 
+[Cycle 7](cycle-07.md) combines the real period, regulator and second derivative to enclose the classical quotient.
+
 For new claims in this repository, we use the label **proved** only after a proof assistant accepts the stated theorem, a non-authoring reviewer tries unsuccessfully to break it, and the research lead approves the claim. Computations and failed attempts carry their own labels. Established results in the literature are attributed to their sources.
 
 The original notes and replay code are available under the [MIT License](LICENSE). Cited works retain their own terms.
