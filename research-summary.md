@@ -105,3 +105,6 @@
 
 - [Cycle 34](cycle-34.md) Traced the argument from cited theorems and checked arithmetic to the recorded double zero for the single curve 389.a1.
   The order is already in Cremona’s published record. This argument awaits independent review.
+
+- [Cycle 35](cycle-35.md) Computed an exact zero central modular symbol at level 389 using 325 relation rows.
+  The same code found a nonzero central symbol at level 11 and rejected a planted change to the target certificate.
