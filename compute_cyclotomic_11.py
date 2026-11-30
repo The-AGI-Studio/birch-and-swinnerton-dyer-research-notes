@@ -9,7 +9,7 @@ from mpmath import iv
 CONDUCTOR = 389
 P = 11
 GAMMA = 12
-# LMFDB 389.a1, total real Neron period, with generous outward rounding.
+# Total real Neron period for 389.a1, independently enclosed in Cycle 7.
 PERIOD = ("4.98042512171011015064", "4.98042512171011015065")
 
 

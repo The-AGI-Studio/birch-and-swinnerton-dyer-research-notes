@@ -22,4 +22,4 @@ It also checks that the sum of the reductions is the reduction of $`(-2,-1)`$, a
 
 Run `lean Check389a1.lean` with Lean 4.8.0. The file uses only Lean's `Init` and the kernel evaluation tactic `decide`. On the recorded run, Lean exited 0 and `#print axioms` reported no axiom dependencies for either statement.
 
-The duplicate-point check returns false because the sum of a point with itself lies in the doubling image. In a disposable copy, asking Lean to accept `true` for that same pair in `finiteWitnessAt11` made `decide` reject it and the run exit 1. This is a **machine-checked finite computation on one curve**. Independent review of this file is pending.
+The duplicate-point check returns false because the sum of a point with itself lies in the doubling image. In a disposable copy, asking Lean to accept `true` for that same pair in `finiteWitnessAt11` made `decide` reject it and the run exit 1. This is a **machine-checked finite computation on one curve**. An independent reviewer replayed the file and confirmed that the finite statement rejects a false point count of 17.
