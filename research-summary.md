@@ -78,3 +78,6 @@
 
 - [Cycle 25](cycle-25.md) Replayed the full Cycle 11 derivative certificate and recovered its interval with both tails.
   The replay rejects a certificate that drops either allowance for omitted terms.
+
+- [Cycle 26](cycle-26.md) Checked both tail allowances and the derivative interval in Lean with five empty axiom lists.
+  Lean rejected a zero allowance for either tail. The analytic inputs and rank argument remain separate.
