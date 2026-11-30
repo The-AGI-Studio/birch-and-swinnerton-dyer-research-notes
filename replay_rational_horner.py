@@ -11,6 +11,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="Lean 4.8.0 executable")
     parser.add_argument("--witness", action="store_true", help="also check the Cycle 18 midpoint")
+    parser.add_argument("--cell", action="store_true", help="also check the Cycle 22 cell contribution")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="bsd-horner-lean-") as scratch:
@@ -19,6 +20,8 @@ def main():
         modules = ["CheckSignedHorner", "ReplayIntegrationCell", "CheckRationalHorner"]
         if args.witness:
             modules.append("CheckHornerCellWitness")
+        if args.cell:
+            modules.extend(("CheckExponentialInput", "CheckLogarithmCell"))
         for module in modules:
             result = run([args.lean, "-o", str(output / (module + ".olean")), module + ".lean"],
                          cwd=root, env=env)
