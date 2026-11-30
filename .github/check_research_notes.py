@@ -1,6 +1,6 @@
-# This test checks exact README opening bytes, existence and mentions of the listed local
-# targets, and Cycle 1 replay and report values. It does not parse Markdown or check
-# rendered links, rendered visibility, or whether new links have been added.
+# This replay pins the opening bytes, the Silverman citation and closing section order,
+# checks existence and mentions of listed local targets, and compares Cycle 1 results.
+# It does not parse Markdown, verify sources or check rendered links or visibility.
 from pathlib import Path
 import subprocess
 import sys
@@ -55,9 +55,29 @@ def check_local_targets():
             require(name in text, f"Listed target unmentioned in {page}: {name}")
 
 
-def main():
-    require((ROOT / "README.md").read_bytes().startswith(README_OPENING),
+def check_front_page():
+    readme = (ROOT / "README.md").read_bytes()
+    require(readme.startswith(README_OPENING),
             "README opening bytes differ from the expected text")
+    citation = (b"[Silverman, *The Arithmetic of Elliptic Curves* (1986), "
+                b"Proposition VII.3.1(b)](https://doi.org/10.1007/978-1-4757-1920-8)")
+    require(readme.count(citation) == 1, "README must cite Silverman's first edition through the publisher")
+    sections = (
+        b"## Status on 30 November 2026",
+        b"## The Clay statement and the refined formula",
+        b"## Established results and recent work",
+        b"## Cite these notes or report an error",
+    )
+    require(all(readme.count(section) == 1 for section in sections),
+            "README must contain each statement, results and citation section once")
+    positions = [readme.index(section) for section in sections]
+    require(positions == sorted(positions) and
+            readme.rstrip().endswith(b"[MIT License](LICENSE). Cited works retain their own terms."),
+            "README must place the citation and licensing section last")
+
+
+def main():
+    check_front_page()
 
     replay = "check_389a1.py"
     scripts = {path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*.py")
@@ -72,7 +92,7 @@ def main():
     for item in REPORTED_RESULTS:
         require(item in report, f"Report differs from checked results: {item}")
     check_local_targets()
-    print("README opening bytes, listed local targets and Cycle 1 replay passed.")
+    print("README opening, publisher citation, closing section, listed local targets and Cycle 1 replay passed.")
 
 
 if __name__ == "__main__":
