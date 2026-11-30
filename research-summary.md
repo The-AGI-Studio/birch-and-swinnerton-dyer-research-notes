@@ -138,3 +138,6 @@
 
 - [The Selmer group of 433.a1 at 11](notes/selmer-group-of-433a1-at-11.md) Applied the published bound to get dimension and corank two, with no 11-primary Tate–Shafarevich classes.
   The same ordinary-reduction test rejects 89. The conclusion at 11 leaves the exact complex leading term open.
+
+- [The L-function of an elliptic curve and its central zero](notes/the-lfunction-and-its-central-zero.md) Introduces the point counts, Euler factors, analytic continuation and Taylor order needed for the pilot.
+  Five points modulo 2 give the local trace −2. Adding a constant to the Taylor model preserves its second derivative but changes its order to zero.

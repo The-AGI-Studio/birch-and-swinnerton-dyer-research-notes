@@ -2,7 +2,7 @@
 
 These notes use cited theorems and reproducible derivative bounds to explain the documented double zeros of the L-functions for elliptic curves 389.a1 and 433.a1.
 
-Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389a1.md), then compare the [second-derivative calculation for 433.a1](second-derivative-of-433a1.md).
+For a first reading, start with [the L-function and its central zero](the-lfunction-and-its-central-zero.md). Then read the [worked note on the double zero for 389.a1](../double-zero-of-389a1.md) and compare the [second-derivative calculation for 433.a1](second-derivative-of-433a1.md).
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.**
 
@@ -10,6 +10,7 @@ Begin with the [worked note on the double zero for 389.a1](../double-zero-of-389
 
 | Note | What it shows | What it leaves open |
 | --- | --- | --- |
+| [The L-function of an elliptic curve and its central zero](the-lfunction-and-its-central-zero.md) | A local point count gives an Euler factor, and a Taylor example shows what order two means. | The worked note supplies the lower zeros and the derivative enclosure for the actual curve. |
 | [The double zero of the L-function of 389.a1](../double-zero-of-389a1.md) | Two explanations of the lower zeros and a positive enclosure reconstruct the recorded order. | Uses published analytic inputs and concerns one curve. |
 | [Two independent rational points](../cycle-01.md) | Reduction at 11 detects independence of two points, with torsion excluded using a second prime. | Gives a lower bound for rational rank and no upper bound or derivative. |
 | [Independence modulo doubling](../cycle-06.md) | Lean checks the equations, the finite count and the three nonzero reductions modulo doubling. | The finite check leaves the deduction in the rational group to the reduction theorem. |

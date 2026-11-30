@@ -6,6 +6,8 @@ This note reconstructs the documented double zero of the L-function of the ellip
 
 **Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution of the Millennium problem is claimed. No human mathematician has checked this note.**
 
+For a first reading, see [the L-function of an elliptic curve and its central zero](notes/the-lfunction-and-its-central-zero.md).
+
 ## 1. The curve and the question
 
 Cremona's tables list 389A among the cases of analytic rank two. The LMFDB records the same order for 389.a1 and gives approximately 0.75931650028842677 for its quadratic Taylor coefficient. We reconstruct the known order by separating the exact vanishing of the lower terms from the positive bound on the next term. [1, 2]
